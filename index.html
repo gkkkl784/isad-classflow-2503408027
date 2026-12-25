@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ClassFlow · ISAD 期末上机成果（A1 + A4）</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body { max-width: 1000px; margin: 24px auto; padding: 0 16px; font-family: system-ui, -apple-system, "Microsoft YaHei", sans-serif; color: #1f2328; }
+    h1 { font-size: 22px; } h2 { font-size: 18px; margin-top: 28px; border-bottom: 1px solid #d0d7de; padding-bottom: 6px; }
+    textarea { width: 100%; min-height: 150px; padding: 10px; font-family: ui-monospace, Menlo, monospace; font-size: 13px; box-sizing: border-box; }
+    button, select { padding: 7px 14px; margin: 8px 8px 8px 0; cursor: pointer; }
+    .hint { font-size: 13px; color: #57606a; }
+    table { width: 100%; }
+  </style>
+</head>
+<body>
+  <h1>ClassFlow · A1 名单导入健壮性 + A4 答题统计增强</h1>
+  <p class="hint">学号 2503408027 · 甘宇涵 · 所有数据仅存本地浏览器，不写入云端生产环境。</p>
+
+  <h2>A1 名单导入健壮性</h2>
+  <p class="hint">支持粘贴文本 / CSV / JSON；重复学号高亮、8–12 位学号校验与行号提示、专业补填「未填写」、成功/跳过汇总。</p>
+  <textarea id="rosterInput">学号,姓名,专业
+2024010101,张三,计算机科学与技术
+2024010102,李四,
+2024010103,王五,人工智能
+2024010101,张三重复,软件工程
+12345,学号过短,数据科学
+2024010104,赵六,
+2024010103,王五重复,人工智能</textarea>
+  <div>
+    <button type="button" onclick="renderPreview(parseRosterText(document.getElementById('rosterInput').value))">解析并预览</button>
+    <button type="button" onclick="confirmImport()">确认导入</button>
+    <button type="button" onclick="openRoster()">刷新考勤表（v1.0）</button>
+    <button type="button" onclick="downloadJson()">下载名单 JSON（v1.0）</button>
+  </div>
+  <div id="rosterPreview"></div>
+  <table class="roster-preview-table" id="rosterTable"><thead><tr><th>学号</th><th>姓名</th><th>专业</th><th>考勤</th><th>备注</th></tr></thead><tbody></tbody></table>
+
+  <h2>A4 答题统计增强</h2>
+  <p class="hint">逐题统计各选项人数/占比与正确率，支持 CSV 导出；无作答时显示空状态。</p>
+  <div>
+    <button type="button" onclick="showStats()">刷新统计</button>
+    <button type="button" onclick="localStorage.removeItem('quizAnswers'); showStats();">清空作答（测空状态）</button>
+    <button type="button" onclick="loadDemoAnswers(); showStats();">恢复演示作答</button>
+    <button type="button" onclick="toggleDanmaku();">切换本地弹幕（v1.0）</button>
+    <button type="button" onclick="openPractice();">练习入口（v1.0）</button>
+  </div>
+  <div id="quizStats"></div>
+
+  <script src="classflow-cloud.js"></script>
+  <script src="classflow.js"></script>
+  <script>
+    window.quizBank = [
+      { id: 'Q1', title: '智能体与普通程序的根本区别是什么？', options: [
+        { key: 'A', text: '具备感知—决策—行动闭环' }, { key: 'B', text: '运行速度更快' },
+        { key: 'C', text: '不需要数据' }, { key: 'D', text: '只能单机运行' }], answer: 'A' },
+      { id: 'Q2', title: '云端互动中用于消息去重的关键是？', options: [
+        { key: 'A', text: '时间戳' }, { key: 'B', text: '已见最大 id' },
+        { key: 'C', text: '随机数' }, { key: 'D', text: '页面标题' }], answer: 'B' },
+      { id: 'Q3', title: '教师口令校验的安全做法是？', options: [
+        { key: 'A', text: '前端明文比对' }, { key: 'B', text: '控制台打印口令' },
+        { key: 'C', text: '不可逆哈希或一次性课堂码' }, { key: 'D', text: '写入注释' }], answer: 'C' }
+    ];
+    function loadDemoAnswers() {
+      localStorage.setItem('quizAnswers', JSON.stringify([
+        { studentId: '2024010101', answers: { Q1: 'A', Q2: 'B', Q3: 'C' } },
+        { studentId: '2024010102', answers: { Q1: 'A', Q2: 'A', Q3: 'C' } },
+        { studentId: '2024010103', answers: { Q1: 'B', Q2: 'B', Q3: 'C' } },
+        { studentId: '2024010104', answers: { Q1: 'A', Q2: 'B', Q3: 'A' } },
+        { studentId: '2024010105', answers: { Q1: 'C', Q2: 'B', Q3: 'C' } }
+      ]));
+    }
+    loadDemoAnswers();
+    renderPreview(parseRosterText(document.getElementById('rosterInput').value));
+    showStats();
+    openRoster();
+  </script>
+</body>
+</html>

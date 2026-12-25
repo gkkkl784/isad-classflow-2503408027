@@ -1,0 +1,82 @@
+/* ISAD 期末上机考试 · A1 名单导入高亮 + A4 答题统计样式（可追加到 style.css） */
+
+/* ---------- A1 名单导入健壮性 ---------- */
+.roster-import-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px;
+  padding: 10px 14px;
+  margin: 10px 0;
+  border: 1px solid var(--border, #d0d7de);
+  border-radius: 8px;
+  background: var(--secondary, #f6f8fa);
+  font-size: 14px;
+}
+.roster-import-summary__detail { color: var(--muted-foreground, #57606a); font-size: 13px; }
+.roster-preview-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.roster-preview-table th,
+.roster-preview-table td { padding: 8px 10px; border: 1px solid var(--border, #d0d7de); text-align: left; vertical-align: top; }
+.roster-preview-table thead th { background: var(--secondary, #f6f8fa); font-weight: 600; }
+.roster-cell-id { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+.roster-cell-status { font-size: 13px; }
+
+/* 非法学号行：红色高亮 */
+.roster-row--invalid { background: rgba(248, 81, 73, 0.12); }
+/* 重复学号行：橙色高亮 */
+.roster-row--duplicate { background: rgba(251, 191, 36, 0.18); }
+.roster-row--ok:not(.roster-row--duplicate) { background: transparent; }
+
+.roster-badge {
+  display: inline-block;
+  padding: 1px 7px;
+  border-radius: 999px;
+  font-size: 12px;
+  line-height: 1.6;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+.roster-badge--ok { background: #dafbe1; color: #116329; }
+.roster-badge--error { background: #ffebe9; color: #cf222e; font-weight: 600; }
+.roster-badge--duplicate { background: #fff8c5; color: #9a6700; font-weight: 600; }
+.roster-badge--major { background: #ddf4ff; color: #0969da; }
+.roster-empty { padding: 18px; text-align: center; color: var(--muted-foreground, #57606a); }
+
+/* ---------- A4 答题统计增强 ---------- */
+.quiz-stats__head {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 12px; margin-bottom: 12px; font-size: 14px;
+}
+.quiz-stats__export {
+  padding: 6px 14px; border: 1px solid #0969da; border-radius: 6px;
+  background: #0969da; color: #fff; font-size: 13px; cursor: pointer;
+}
+.quiz-stats__export:hover:not(:disabled) { filter: brightness(1.08); }
+.quiz-stats__export:disabled { opacity: 0.5; cursor: not-allowed; }
+.quiz-stats__empty {
+  padding: 32px 16px; text-align: center; border: 1px dashed var(--border, #d0d7de);
+  border-radius: 8px; color: var(--muted-foreground, #57606a); font-size: 14px;
+}
+.quiz-stats__actions { margin-top: 10px; text-align: right; }
+.quiz-stats__card {
+  padding: 14px 16px; margin-bottom: 12px;
+  border: 1px solid var(--border, #d0d7de); border-radius: 8px;
+  background: var(--card, #fff);
+}
+.quiz-stats__title { margin: 0 0 6px; font-size: 15px; }
+.quiz-stats__meta { margin-bottom: 10px; font-size: 13px; color: var(--muted-foreground, #57606a); }
+.quiz-stats__rate { color: #1a7f37; }
+.quiz-stats__bars { display: flex; flex-direction: column; gap: 8px; }
+.quiz-stats__bar-row { display: flex; align-items: center; gap: 10px; font-size: 13px; }
+.quiz-stats__opt {
+  flex: 0 0 24px; height: 24px; line-height: 24px; text-align: center;
+  border-radius: 4px; background: var(--secondary, #f6f8fa); font-weight: 600;
+}
+.quiz-stats__bar-row.is-correct .quiz-stats__opt { background: #dafbe1; color: #116329; }
+.quiz-stats__track {
+  flex: 1 1 auto; height: 12px; border-radius: 999px; overflow: hidden;
+  background: var(--secondary, #eaeef2);
+}
+.quiz-stats__fill { height: 100%; border-radius: 999px; background: #54aeff; transition: width .25s ease; }
+.quiz-stats__bar-row.is-correct .quiz-stats__fill { background: #2da44e; }
+.quiz-stats__num { flex: 0 0 96px; text-align: right; font-variant-numeric: tabular-nums; }
